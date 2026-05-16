@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoTaller — Sistema de Gestión</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+ 
+<div class="app">
+ 
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon"><i class="ti ti-car"></i></div>
+      <div>
+        <div class="logo-title">AutoTaller</div>
+        <div class="logo-sub">Sistema de gestión</div>
+      </div>
+    </div>
+ 
+    <nav class="nav">
+      <div class="nav-section">Principal</div>
+      <div class="nav-item active" onclick="goTo('dashboard', this)">
+        <i class="ti ti-layout-dashboard"></i>Inicio
+      </div>
+ 
+      <div class="nav-section">Operaciones</div>
+      <div class="nav-item" onclick="goTo('clientes', this)">
+        <i class="ti ti-users"></i>Clientes
+      </div>
+      <div class="nav-item" onclick="goTo('vehiculos', this)">
+        <i class="ti ti-car"></i>Vehículos
+      </div>
+      <div class="nav-item" onclick="goTo('servicios', this)">
+        <i class="ti ti-tool"></i>Servicios
+      </div>
+      <div class="nav-item" onclick="goTo('mecanicos', this)">
+        <i class="ti ti-user-check"></i>Mecánicos
+      </div>
+      <div class="nav-item" onclick="goTo('diagnosticos', this)">
+        <i class="ti ti-stethoscope"></i>Diagnósticos
+      </div>
+      <div class="nav-item" onclick="goTo('inventario', this)">
+        <i class="ti ti-package"></i>Inventario
+      </div>
+ 
+      <div class="nav-section">Administración</div>
+      <div class="nav-item" onclick="goTo('pagos', this)">
+        <i class="ti ti-receipt"></i>Facturaciones
+      </div>
+      <div class="nav-item" onclick="goTo('reportes', this)">
+        <i class="ti ti-chart-bar"></i>Reportes
+      </div>
+      <div class="nav-item" onclick="goTo('auditoria', this)">
+        <i class="ti ti-shield-check"></i>Auditoría
+      </div>
+    </nav>
+ 
+    <div class="sidebar-footer">
+      <div class="nav-item"><i class="ti ti-settings"></i>Configuración</div>
+      <div class="user-info">
+        <div class="avatar av-blue" style="width:32px;height:32px;font-size:12px">AD</div>
+        <div>
+          <div style="font-size:13px;font-weight:500;color:var(--text-primary)">Administrador</div>
+          <div style="font-size:11px;color:var(--text-secondary)">admin@autotaller.mx</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+ 
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <div id="topbar-title" class="topbar-title">Dashboard</div>
+      <div class="topbar-right">
+        <span class="badge badge-warn"><i class="ti ti-alert-triangle"></i> 3 refacciones bajas</span>
+        <button class="btn btn-primary" onclick="openModal('servicio')">
+          <i class="ti ti-plus"></i>Nuevo servicio
+        </button>
+      </div>
+    </header>
+ 
+    <div class="content">
+ 
+      <!-- DASHBOARD -->
+      <section id="sec-dashboard" class="section active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label"><i class="ti ti-tool"></i>Servicios hoy</div>
+            <div class="stat-value blue">12</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><i class="ti ti-clock"></i>En proceso</div>
+            <div class="stat-value amber">5</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><i class="ti ti-check"></i>Completados mes</div>
+            <div class="stat-value green">84</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><i class="ti ti-receipt"></i>Facturación mes</div>
+            <div class="stat-value">$48,500</div>
+          </div>
+        </div>
+ 
+        <div class="alert alert-warn">
+          <i class="ti ti-alert-triangle"></i>
+          Tiene 3 refacciones por debajo del límite mínimo de stock.
+          <a href="#" onclick="goTo('inventario', document.querySelectorAll('.nav-item')[6]); return false;" style="margin-left:8px;color:inherit;font-weight:500;text-decoration:underline">Ver inventario</a>
+        </div>
+ 
+        <div class="cards-row">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Servicios por mes (2025)</span>
+              <span class="chip">Ene – Dic</span>
+            </div>
+            <div class="bar-chart" id="barChart"></div>
+          </div>
+ 
+          <div class="card">
+            <div class="card-header"><span class="card-title">Técnicos activos hoy</span></div>
+            <div class="mini-list">
+              <div class="mini-item">
+                <div class="mini-left">
+                  <div class="avatar av-blue">PL</div>
+                  <div><div class="mini-name">Pedro Lopez</div><div class="mini-meta">Mecánica General</div></div>
+                </div>
+                <span class="status status-prog">En servicio</span>
+              </div>
+              <div class="mini-item">
+                <div class="mini-left">
+                  <div class="avatar av-teal">LF</div>
+                  <div><div class="mini-name">Laura Fernandez</div><div class="mini-meta">Electricidad</div></div>
+                </div>
+                <span class="status status-done">Disponible</span>
+              </div>
+              <div class="mini-item">
+                <div class="mini-left">
+                  <div class="avatar av-amber">JM</div>
+                  <div><div class="mini-name">Jorge Mendoza</div><div class="mini-meta">Motores</div></div>
+                </div>
+                <span class="status status-prog">En servicio</span>
+              </div>
+              <div class="mini-item">
+                <div class="mini-left">
+                  <div class="avatar av-coral">SR</div>
+                  <div><div class="mini-name">Sofia Reyes</div><div class="mini-meta">Frenos</div></div>
+                </div>
+                <span class="status status-done">Disponible</span>
+              </div>
+            </div>
+          </div>
+ 
+          <div class="card card-full">
+            <div class="card-header">
+              <span class="card-title">Últimas solicitudes</span>
+              <div class="search-bar" style="max-width:220px">
+                <i class="ti ti-search"></i>
+                <input type="text" placeholder="Buscar..." oninput="filterTable('dash-table', this.value)">
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table id="dash-table">
+                <thead>
+                  <tr><th>ID</th><th>Cliente</th><th>Vehículo</th><th>Motivo</th><th>Mecánico</th><th>Estado</th><th>Acciones</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>#0001</td><td>Juan Perez</td><td>Honda Civic 2020</td><td>Afinacion</td><td>Pedro Lopez</td><td><span class="status status-done">Completado</span></td><td><button class="btn btn-sm" onclick="openModal('ver-servicio')">Ver</button></td></tr>
+                  <tr><td>#0002</td><td>Maria Gomez</td><td>Toyota Corolla 2019</td><td>Cambio de frenos</td><td>Laura Fernandez</td><td><span class="status status-prog">En proceso</span></td><td><button class="btn btn-sm" onclick="openModal('ver-servicio')">Ver</button></td></tr>
+                  <tr><td>#0003</td><td>Carlos Ramirez</td><td>Ford Focus 2021</td><td>Cambio de aceite</td><td>Jorge Mendoza</td><td><span class="status status-pend">Pendiente</span></td><td><button class="btn btn-sm" onclick="openModal('ver-servicio')">Ver</button></td></tr>
+                  <tr><td>#0004</td><td>Ana Martinez</td><td>Nissan Sentra 2018</td><td>Revision general</td><td>Sofia Reyes</td><td><span class="status status-pend">Pendiente</span></td><td><button class="btn btn-sm" onclick="openModal('ver-servicio')">Ver</button></td></tr>
+                  <tr><td>#0005</td><td>Luis Sanchez</td><td>Mazda 3 2022</td><td>Alineacion</td><td>Miguel Ortega</td><td><span class="status status-cancel">Cancelado</span></td><td><button class="btn btn-sm" onclick="openModal('ver-servicio')">Ver</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+ 
+      <!-- CLIENTES -->
+      <section id="sec-clientes" class="section">
+        <div class="section-toolbar">
+          <div class="search-bar">
+            <i class="ti ti-search"></i>
+            <input type="text" placeholder="Buscar cliente..." oninput="filterTable('clientes-table', this.value)">
+          </div>
+          <button class="btn btn-primary" onclick="openModal('cliente')">
+            <i class="ti ti-plus"></i>Nuevo cliente
+          </button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table id="clientes-table">
+              <thead>
+                <tr><th>Nombre</th><th>Teléfono</th><th>Correo</th><th>Colonia</th><th>CP</th><th>Vehículos</th><th>Acciones</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="cell-avatar"><div class="avatar av-blue sm">JP</div>Juan Perez Lopez</div></td>
+                  <td>5551234567</td><td>juan.perez@mail.com</td><td>Centro</td><td>12345</td>
+                  <td><span class="chip">1</span></td>
+                  <td><div class="actions"><button class="btn btn-sm" onclick="openModal('cliente-edit')"><i class="ti ti-edit"></i></button><button class="btn btn-sm btn-danger" onclick="openModal('confirm-delete')"><i class="ti ti-trash"></i></button></div></td>
+                </tr>
+                <tr>
+                  <td><div class="cell-avatar"><div class="avatar av-teal sm">MG</div>Maria Gomez Torres</div></td>
+                  <td>5552345678</td><td>maria.gomez@mail.com</td><td>Del Valle</td><td>67890</td>
+                  <td><span class="chip">1</span></td>
+                  <td><div class="actions"><button class="btn btn-sm" onclick="openModal('cliente-edit')"><i class="ti ti-edit"></i></button><button class="btn btn-sm btn-danger" onclick="openModal('confirm-delete')"><i class="ti ti-trash"></i></button></div></td>
+                </tr>
+                <tr>
+                  <td><div class="cell-avatar"><div class="avatar av-amber sm">CR</div>Carlos Ramirez Hernandez</div></td>
+                  <td>5553456789</td><td>carlos.ramirez@mail.com</td><td>Roma</td><td>54321</td>
+                  <td><span class="chip">1</span></td>
+                  <td><div class="actions"><button class="btn btn-sm" onclick="openModal('cliente-edit')"><i class="ti ti-edit"></i></button><button class="btn btn-sm btn-danger" onclick="openModal('confirm-delete')"><i class="ti ti-trash"></i></button></div></td>
+                </tr>
+                <tr>
+                  <td><div class="cell-avatar"><div class="avatar av-coral sm">AM</div>Ana Martinez Diaz</div></td>
+                  <td>5554567890</td><td>ana.martinez@mail.com</td><td>Polanco</td><td>98765</td>
+                  <td><span class="chip">1</span></td>
+                  <td><div class="actions"><button class="btn btn-sm" onclick="openModal('cliente-edit')"><i class="ti ti-edit"></i></button><button class="btn btn-sm btn-danger" onclick="openModal('confirm-delete')"><i class="ti ti-trash"></i></button></div></td>
+                </tr>
+                <tr>
+                  <td><div class="cell-avatar"><div class="avatar av-blue sm">LS</div>Luis Sanchez Cruz</div></td>
+                  <td>5555678901</td><td>luis.sanchez@mail.com</td><td>Doctores</td><td>13579</td>
+                  <td><span class="chip">1</span></td>
+                  <td><div class="actions"><button class="btn btn-sm" onclick="openModal('cliente-edit')"><i class="ti ti-edit"></i></button><button class="btn btn-sm btn-danger" onclick="openModal('confirm-delete')"><i class="ti ti-trash"></i></button></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <button class="page-btn"><i class="ti ti-chevron-left"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn"><i class="ti ti-chevron-right"></i></button>
+          </div>
+        </div>
+      </section>
+ 
+      <!-- VEHÍCULOS -->
+      <section id="sec-vehiculos" class="section">
+        <div class="section-toolbar">
+          <div class="search-bar">
+            <i class="ti ti-search"></i>
+            <input type="text" placeholder="Buscar por placa, cliente..." oninput="filterTable('vehiculos-table', this.value)">
+          </div>
+          <button class="btn btn-primary" onclick="openModal('vehiculo')">
+            <i class="ti ti-plus"></i>Nuevo vehículo
+          </button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table id="vehiculos-table">
+              <thead>
+                <tr><th>Placa</th><th>Vehículo</th><th>Año</th><th>Color</th><th>Km</th><th>No. Serie</th><th>Propietario</th><th>Acciones</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>ABC1234</code></td><td>Honda Civic</td><td>2020</td><td><span class="color-dot" style="background:#c0392b"></span>Rojo</td><td>15,000</td><td>1HGBH41JXMN109186</td><td>Juan Perez</td><td><div class="actions"><button class="btn btn-sm"><i class="ti ti-edit"></i></button><button class="btn btn-sm btn-danger" onclick="openModal('confirm-delete')"><i class="ti ti-trash"></i></button></div></td></tr>
+                <tr><td><code>DEF5678</code></td><td>Toyota Corolla</td><td>2019</td><td><span class="color-dot" style="background:#2980b9"></span>Azul</td><td>25,000</td><td>2HGBH41JXMN109187</td><td>Maria Gomez</td><td><div class="actions"><button class="btn btn-sm"><i class="ti ti-edit"></i></button><button class="btn btn-sm btn-danger" onclick="openModal('confirm-delete')"><i class="ti ti-trash"></i></button></div></td></tr>
+                <tr><td><code>GHI9012</code></td><td>Ford Focus</td><td>2021</td><td><span class="color-dot" style="background:#1a1a2e"></span>Negro</td><td>5,000</td><td>3HGBH41JXMN109188</td><td>Carlos Ramirez</td><td><div class="actions"><button class="btn btn-sm"><i class="ti ti-edit"></i></button><button class="btn btn-sm btn-danger" onclick="openModal('confirm-delete')"><i class="ti ti-trash"></i></button></div></td></tr>
+                <tr><td><code>JKL3456</code></td><td>Nissan Sentra</td><td>2018</td><td><span class="color-dot" style="background:#fff;border:1px solid #ccc"></span>Blanco</td><td>45,000</td><td>4HGBH41JXMN109189</td><td>Ana Martinez</td><td><div class="actions"><button class="btn btn-sm"><i class="ti ti-edit"></i></button><button class="btn btn-sm btn-danger" onclick="openModal('confirm-delete')"><i class="ti ti-trash"></i></button></div></td></tr>
+                <tr><td><code>MNO7890</code></td><td>Mazda 3</td><td>2022</td><td><span class="color-dot" style="background:#95a5a6"></span>Gris</td><td>3,000</td><td>5HGBH41JXMN109190</td><td>Luis Sanchez</td><td><div class="actions"><button class="btn btn-sm"><i class="ti ti-edit"></i></button><button class="btn btn-sm btn-danger" onclick="openModal('confirm-delete')"><i class="ti ti-trash"></i></button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+ 
+      <!-- SERVICIOS -->
+      <section id="sec-servicios" class="section">
+        <div class="section-toolbar">
+          <div class="search-bar">
+            <i class="ti ti-search"></i>
+            <input type="text" placeholder="Buscar solicitud..." oninput="filterTable('servicios-table', this.value)">
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <select class="select-filter" onchange="filterByStatus('servicios-table', this.value)">
+              <option value="">Todos los estados</option>
+              <option value="Completado">Completado</option>
+              <option value="En proceso">En proceso</option>
+              <option value="Pendiente">Pendiente</option>
+              <option value="Cancelado">Cancelado</option>
+            </select>
+            <button class="btn btn-primary" onclick="openModal('servicio')">
+              <i class="ti ti-plus"></i>Nueva solicitud
+            </button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table id="servicios-table">
+              <thead>
+                <tr><th>ID</th><th>Fecha</th><th>Cliente / Vehículo</th><th>Motivo</th><th>Mecánico</th><th>Comb.</th><th>Estado</th><th>Acciones</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>#0001</td><td>01/05/2026</td><td><div>Juan Perez</div><div class="mini-meta">Honda Civic 2020</div></td><td>Afinacion</td><td>Pedro Lopez</td><td>½</td><td><span class="status status-done">Completado</span></td><td><div class="actions"><button class="btn btn-sm" onclick="openModal('ver-servicio')">Ver</button><button class="btn btn-sm" onclick="openModal('servicio')"><i class="ti ti-edit"></i></button></div></td></tr>
+                <tr><td>#0002</td><td>02/05/2026</td><td><div>Maria Gomez</div><div class="mini-meta">Toyota Corolla 2019</div></td><td>Cambio de frenos</td><td>Laura Fernandez</td><td>¾</td><td><span class="status status-prog">En proceso</span></td><td><div class="actions"><button class="btn btn-sm" onclick="openModal('ver-servicio')">Ver</button><button class="btn btn-sm" onclick="openModal('servicio')"><i class="ti ti-edit"></i></button></div></td></tr>
+                <tr><td>#0003</td><td>03/05/2026</td><td><div>Carlos Ramirez</div><div class="mini-meta">Ford Focus 2021</div></td><td>Cambio de aceite</td><td>Jorge Mendoza</td><td>½</td><td><span class="status status-pend">Pendiente</span></td><td><div class="actions"><button class="btn btn-sm" onclick="openModal('ver-servicio')">Ver</button><button class="btn btn-sm" onclick="openModal('servicio')"><i class="ti ti-edit"></i></button></div></td></tr>
+                <tr><td>#0004</td><td>04/05/2026</td><td><div>Ana Martinez</div><div class="mini-meta">Nissan Sentra 2018</div></td><td>Revision general</td><td>Sofia Reyes</td><td>½</td><td><span class="status status-pend">Pendiente</span></td><td><div class="actions"><button class="btn btn-sm" onclick="openModal('ver-servicio')">Ver</button><button class="btn btn-sm" onclick="openModal('servicio')"><i class="ti ti-edit"></i></button></div></td></tr>
+                <tr><td>#0005</td><td>05/05/2026</td><td><div>Luis Sanchez</div><div class="mini-meta">Mazda 3 2022</div></td><td>Alineacion</td><td>Miguel Ortega</td><td>¼</td><td><span class="status status-cancel">Cancelado</span></td><td><div class="actions"><button class="btn btn-sm" onclick="openModal('ver-servicio')">Ver</button><button class="btn btn-sm" onclick="openModal('servicio')"><i class="ti ti-edit"></i></button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <button class="page-btn"><i class="ti ti-chevron-left"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn"><i class="ti ti-chevron-right"></i></button>
+          </div>
+        </div>
+      </section>
+ 
+      <!-- MECÁNICOS -->
+      <section id="sec-mecanicos" class="section">
+        <div class="section-toolbar">
+          <div class="search-bar">
+            <i class="ti ti-search"></i>
+            <input type="text" placeholder="Buscar mecánico...">
+          </div>
+          <button class="btn btn-primary" onclick="openModal('mecanico')">
+            <i class="ti ti-plus"></i>Nuevo mecánico
+          </button>
+        </div>
+        <div class="mec-grid">
+          <div class="card mec-card">
+            <div class="mec-header"><div class="avatar av-blue lg">PL</div><div><div class="mec-name">Pedro Lopez</div><div class="mini-meta">ID: MEC-001</div></div></div>
+            <div class="chips-row"><span class="chip">Mecánica General</span></div>
+            <div class="mec-info"><span><i class="ti ti-clock"></i> 08:00 – 16:00</span><span><i class="ti ti-phone"></i> 5551237890</span></div>
+            <div class="mec-info"><span><i class="ti ti-mail"></i> pedro.lopez@taller.com</span></div>
+            <div class="actions"><button class="btn btn-sm" onclick="openModal('mecanico')"><i class="ti ti-edit"></i> Editar</button><button class="btn btn-sm">Ver servicios</button></div>
+          </div>
+          <div class="card mec-card">
+            <div class="mec-header"><div class="avatar av-teal lg">LF</div><div><div class="mec-name">Laura Fernandez</div><div class="mini-meta">ID: MEC-002</div></div></div>
+            <div class="chips-row"><span class="chip">Electricidad</span></div>
+            <div class="mec-info"><span><i class="ti ti-clock"></i> 09:00 – 17:00</span><span><i class="ti ti-phone"></i> 5552347891</span></div>
+            <div class="mec-info"><span><i class="ti ti-mail"></i> laura.fernandez@taller.com</span></div>
+            <div class="actions"><button class="btn btn-sm" onclick="openModal('mecanico')"><i class="ti ti-edit"></i> Editar</button><button class="btn btn-sm">Ver servicios</button></div>
+          </div>
+          <div class="card mec-card">
+            <div class="mec-header"><div class="avatar av-amber lg">JM</div><div><div class="mec-name">Jorge Mendoza</div><div class="mini-meta">ID: MEC-003</div></div></div>
+            <div class="chips-row"><span class="chip">Motores</span></div>
+            <div class="mec-info"><span><i class="ti ti-clock"></i> 10:00 – 18:00</span><span><i class="ti ti-phone"></i> 5553457892</span></div>
+            <div class="mec-info"><span><i class="ti ti-mail"></i> jorge.mendoza@taller.com</span></div>
+            <div class="actions"><button class="btn btn-sm" onclick="openModal('mecanico')"><i class="ti ti-edit"></i> Editar</button><button class="btn btn-sm">Ver servicios</button></div>
+          </div>
+          <div class="card mec-card">
+            <div class="mec-header"><div class="avatar av-coral lg">SR</div><div><div class="mec-name">Sofia Reyes</div><div class="mini-meta">ID: MEC-004</div></div></div>
+            <div class="chips-row"><span class="chip">Frenos</span></div>
+            <div class="mec-info"><span><i class="ti ti-clock"></i> 08:00 – 16:00</span><span><i class="ti ti-phone"></i> 5554567893</span></div>
+            <div class="mec-info"><span><i class="ti ti-mail"></i> sofia.reyes@taller.com</span></div>
+            <div class="actions"><button class="btn btn-sm" onclick="openModal('mecanico')"><i class="ti ti-edit"></i> Editar</button><button class="btn btn-sm">Ver servicios</button></div>
+          </div>
+          <div class="card mec-card">
+            <div class="mec-header"><div class="avatar av-blue lg">MO</div><div><div class="mec-name">Miguel Ortega</div><div class="mini-meta">ID: MEC-005</div></div></div>
+            <div class="chips-row"><span class="chip">Suspensión</span></div>
+            <div class="mec-info"><span><i class="ti ti-clock"></i> 09:00 – 17:00</span><span><i class="ti ti-phone"></i> 5555677894</span></div>
+            <div class="mec-info"><span><i class="ti ti-mail"></i> miguel.ortega@taller.com</span></div>
+            <div class="actions"><button class="btn btn-sm" onclick="openModal('mecanico')"><i class="ti ti-edit"></i> Editar</button><button class="btn btn-sm">Ver servicios</button></div>
+          </div>
+        </div>
+      </section>
+ 
+      <!-- DIAGNÓSTICOS -->
+      <section id="sec-diagnosticos" class="section">
+        <div class="section-toolbar">
+          <div class="search-bar">
+            <i class="ti ti-search"></i>
+            <input type="text" placeholder="Buscar diagnóstico..." oninput="filterTable('diag-table', this.value)">
+          </div>
+          <button class="btn btn-primary" onclick="openModal('diagnostico')">
+            <i class="ti ti-plus"></i>Nuevo diagnóstico
+          </button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table id="diag-table">
+              <thead>
+                <tr><th>ID</th><th>Servicio</th><th>Falla detectada</th><th>Pieza afectada</th><th>Tiempo estimado</th><th>Costo estimado</th><th>Acciones</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>#D-001</td><td>#0001</td><td>Falla en bujias</td><td>Bujias</td><td>2 horas</td><td>$1,500</td><td><div class="actions"><button class="btn btn-sm"><i class="ti ti-edit"></i></button><button class="btn btn-sm btn-danger" onclick="openModal('confirm-delete')"><i class="ti ti-trash"></i></button></div></td></tr>
+                <tr><td>#D-002</td><td>#0002</td><td>Pastillas gastadas</td><td>Pastillas de freno</td><td>1.5 horas</td><td>$2,500</td><td><div class="actions"><button class="btn btn-sm"><i class="ti ti-edit"></i></button><button class="btn btn-sm btn-danger" onclick="openModal('confirm-delete')"><i class="ti ti-trash"></i></button></div></td></tr>
+                <tr><td>#D-003</td><td>#0003</td><td>Aceite quemado</td><td>Aceite y filtro</td><td>1 hora</td><td>$800</td><td><div class="actions"><button class="btn btn-sm"><i class="ti ti-edit"></i></button><button class="btn btn-sm btn-danger" onclick="openModal('confirm-delete')"><i class="ti ti-trash"></i></button></div></td></tr>
+                <tr><td>#D-004</td><td>#0004</td><td>Sensor oxigeno</td><td>Sensor O2</td><td>2.5 horas</td><td>$3,000</td><td><div class="actions"><button class="btn btn-sm"><i class="ti ti-edit"></i></button><button class="btn btn-sm btn-danger" onclick="openModal('confirm-delete')"><i class="ti ti-trash"></i></button></div></td></tr>
+                <tr><td>#D-005</td><td>#0005</td><td>Barras estabilizadoras</td><td>Barras</td><td>2 horas</td><td>$2,000</td><td><div class="actions"><button class="btn btn-sm"><i class="ti ti-edit"></i></button><button class="btn btn-sm btn-danger" onclick="openModal('confirm-delete')"><i class="ti ti-trash"></i></button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+ 
+      <!-- INVENTARIO -->
+      <section id="sec-inventario" class="section">
+        <div class="section-toolbar">
+          <div style="display:flex;align-items:center;gap:14px">
+            <div class="search-bar">
+              <i class="ti ti-search"></i>
+              <input type="text" placeholder="Buscar refacción..." oninput="filterTable('inv-table', this.value)">
+            </div>
+            <div class="legend">
+              <span><span class="dot dot-green"></span>En stock</span>
+              <span><span class="dot dot-amber"></span>Stock bajo</span>
+              <span><span class="dot dot-red"></span>Sin stock</span>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="openModal('refaccion')">
+            <i class="ti ti-plus"></i>Nueva refacción
+          </button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table id="inv-table">
+              <thead>
+                <tr><th>Código</th><th>Nombre</th><th>Proveedor</th><th>Cantidad</th><th>Nivel</th><th>Precio</th><th>Estado</th><th>Acciones</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>BUJ001</code></td><td>Bujias</td><td>AutoPartes SA</td><td>50</td><td><div class="inv-bar"><div class="inv-fill" style="width:100%;background:#639922"></div></div></td><td>$150.00</td><td><span class="status status-done"><span class="dot dot-green"></span>Ok</span></td><td><div class="actions"><button class="btn btn-sm"><i class="ti ti-edit"></i></button><button class="btn btn-sm btn-danger" onclick="openModal('confirm-delete')"><i class="ti ti-trash"></i></button></div></td></tr>
+                <tr><td><code>PAS002</code></td><td>Pastillas de freno</td><td>FrenosMex</td><td>30</td><td><div class="inv-bar"><div class="inv-fill" style="width:60%;background:#639922"></div></div></td><td>$450.00</td><td><span class="status status-done"><span class="dot dot-green"></span>Ok</span></td><td><div class="actions"><button class="btn btn-sm"><i class="ti ti-edit"></i></button><button class="btn btn-sm btn-danger" onclick="openModal('confirm-delete')"><i class="ti ti-trash"></i></button></div></td></tr>
+                <tr><td><code>FIL003</code></td><td>Filtro de aceite</td><td>Filtros Nacionales</td><td>40</td><td><div class="inv-bar"><div class="inv-fill" style="width:80%;background:#639922"></div></div></td><td>$120.00</td><td><span class="status status-done"><span class="dot dot-green"></span>Ok</span></td><td><div class="actions"><button class="btn btn-sm"><i class="ti ti-edit"></i></button><button class="btn btn-sm btn-danger" onclick="openModal('confirm-delete')"><i class="ti ti-trash"></i></button></div></td></tr>
+                <tr><td><code>SEN004</code></td><td>Sensor O2</td><td>Sensores SA</td><td>20</td><td><div class="inv-bar"><div class="inv-fill" style="width:40%;background:#EF9F27"></div></div></td><td>$1,200.00</td><td><span class="status status-pend"><span class="dot dot-amber"></span>Bajo</span></td><td><div class="actions"><button class="btn btn-sm"><i class="ti ti-edit"></i></button><button class="btn btn-sm btn-danger" onclick="openModal('confirm-delete')"><i class="ti ti-trash"></i></button></div></td></tr>
+                <tr><td><code>BAR005</code></td><td>Barras estabilizadoras</td><td>Suspensiones López</td><td>15</td><td><div class="inv-bar"><div class="inv-fill" style="width:30%;background:#EF9F27"></div></div></td><td>$800.00</td><td><span class="status status-pend"><span class="dot dot-amber"></span>Bajo</span></td><td><div class="actions"><button class="btn btn-sm"><i class="ti ti-edit"></i></button><button class="btn btn-sm btn-danger" onclick="openModal('confirm-delete')"><i class="ti ti-trash"></i></button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+ 
+      <!-- PAGOS -->
+      <section id="sec-pagos" class="section">
+        <div class="stats-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="stat-card"><div class="stat-label"><i class="ti ti-receipt"></i>Facturado este mes</div><div class="stat-value green">$48,500</div></div>
+          <div class="stat-card"><div class="stat-label"><i class="ti ti-clock"></i>Por cobrar</div><div class="stat-value amber">$12,300</div></div>
+          <div class="stat-card"><div class="stat-label"><i class="ti ti-tool"></i>Mano de obra</div><div class="stat-value blue">$29,800</div></div>
+        </div>
+        <div class="section-toolbar">
+          <div class="search-bar">
+            <i class="ti ti-search"></i>
+            <input type="text" placeholder="Buscar factura..." oninput="filterTable('pagos-table', this.value)">
+          </div>
+          <button class="btn btn-primary" onclick="openModal('pago')">
+            <i class="ti ti-plus"></i>Nueva facturación
+          </button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table id="pagos-table">
+              <thead>
+                <tr><th>Factura</th><th>Servicio</th><th>Cliente</th><th>Mano de obra</th><th>Refacciones</th><th>Serv. adicionales</th><th>Total</th><th>Acciones</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>#F-1001</td><td>#0001</td><td>Juan Perez</td><td>$500</td><td>$1,200</td><td>$0</td><td style="font-weight:600">$1,700</td><td><button class="btn btn-sm"><i class="ti ti-printer"></i> Imprimir</button></td></tr>
+                <tr><td>#F-1002</td><td>#0002</td><td>Maria Gomez</td><td>$600</td><td>$2,500</td><td>$100</td><td style="font-weight:600">$3,200</td><td><button class="btn btn-sm"><i class="ti ti-printer"></i> Imprimir</button></td></tr>
+                <tr><td>#F-1003</td><td>#0003</td><td>Carlos Ramirez</td><td>$400</td><td>$800</td><td>$0</td><td style="font-weight:600">$1,200</td><td><button class="btn btn-sm"><i class="ti ti-printer"></i> Imprimir</button></td></tr>
+                <tr><td>#F-1004</td><td>#0004</td><td>Ana Martinez</td><td>$700</td><td>$3,000</td><td>$200</td><td style="font-weight:600">$3,900</td><td><button class="btn btn-sm"><i class="ti ti-printer"></i> Imprimir</button></td></tr>
+                <tr><td>#F-1005</td><td>#0005</td><td>Luis Sanchez</td><td>$450</td><td>$0</td><td>$150</td><td style="font-weight:600">$600</td><td><button class="btn btn-sm"><i class="ti ti-printer"></i> Imprimir</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+ 
+      <!-- REPORTES -->
+      <section id="sec-reportes" class="section">
+        <div class="cards-row">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Servicios por mecánico (mes)</span></div>
+            <div class="mini-list">
+              <div class="mini-item"><div class="mini-left"><div class="avatar av-blue sm">PL</div>Pedro Lopez</div><div class="progress-row"><div class="prog-bar"><div class="prog-fill" style="width:82%;background:#185FA5"></div></div><span class="prog-val">28</span></div></div>
+              <div class="mini-item"><div class="mini-left"><div class="avatar av-teal sm">LF</div>Laura Fernandez</div><div class="progress-row"><div class="prog-bar"><div class="prog-fill" style="width:65%;background:#1D9E75"></div></div><span class="prog-val">22</span></div></div>
+              <div class="mini-item"><div class="mini-left"><div class="avatar av-amber sm">JM</div>Jorge Mendoza</div><div class="progress-row"><div class="prog-bar"><div class="prog-fill" style="width:50%;background:#EF9F27"></div></div><span class="prog-val">17</span></div></div>
+              <div class="mini-item"><div class="mini-left"><div class="avatar av-coral sm">SR</div>Sofia Reyes</div><div class="progress-row"><div class="prog-bar"><div class="prog-fill" style="width:35%;background:#D85A30"></div></div><span class="prog-val">12</span></div></div>
+              <div class="mini-item"><div class="mini-left"><div class="avatar av-blue sm">MO</div>Miguel Ortega</div><div class="progress-row"><div class="prog-bar"><div class="prog-fill" style="width:20%;background:#185FA5"></div></div><span class="prog-val">7</span></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Estado de servicios del mes</span></div>
+            <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
+              <div class="estado-row"><span class="estado-label">Completados</span><div class="prog-bar"><div class="prog-fill" style="width:75%;background:#639922"></div></div><span class="prog-val">63</span></div>
+              <div class="estado-row"><span class="estado-label">En proceso</span><div class="prog-bar"><div class="prog-fill" style="width:12%;background:#185FA5"></div></div><span class="prog-val">10</span></div>
+              <div class="estado-row"><span class="estado-label">Pendientes</span><div class="prog-bar"><div class="prog-fill" style="width:10%;background:#EF9F27"></div></div><span class="prog-val">8</span></div>
+              <div class="estado-row"><span class="estado-label">Cancelados</span><div class="prog-bar"><div class="prog-fill" style="width:4%;background:#E24B4A"></div></div><span class="prog-val">3</span></div>
+            </div>
+          </div>
+          <div class="card card-full">
+            <div class="card-header"><span class="card-title">Diagnósticos más frecuentes</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Falla detectada</th><th>Pieza afectada</th><th>Frecuencia</th><th>Costo estimado prom.</th></tr></thead>
+                <tbody>
+                  <tr><td>Pastillas gastadas</td><td>Pastillas de freno</td><td>18</td><td>$2,500</td></tr>
+                  <tr><td>Falla en bujias</td><td>Bujias</td><td>14</td><td>$1,500</td></tr>
+                  <tr><td>Sensor oxigeno</td><td>Sensor O2</td><td>11</td><td>$3,000</td></tr>
+                  <tr><td>Barras estabilizadoras</td><td>Barras</td><td>7</td><td>$2,000</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+ 
+      <!-- AUDITORÍA -->
+      <section id="sec-auditoria" class="section">
+        <div class="section-toolbar">
+          <div class="search-bar">
+            <i class="ti ti-search"></i>
+            <input type="text" placeholder="Buscar en log..." oninput="filterTable('audit-table', this.value)">
+          </div>
+          <span class="chip" style="padding:6px 14px">Últimos 30 días</span>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table id="audit-table">
+              <thead>
+                <tr><th>ID</th><th>Acción</th><th>Descripción</th><th>Fecha</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>#001</td><td><span class="status status-prog">INSERT</span></td><td>Nuevo cliente registrado: Juan Perez Lopez</td><td>01/05/2026</td></tr>
+                <tr><td>#002</td><td><span class="status status-pend">UPDATE</span></td><td>Servicio #0001 marcado como completado</td><td>01/05/2026</td></tr>
+                <tr><td>#003</td><td><span class="status status-prog">INSERT</span></td><td>Nueva facturación F-1001 generada</td><td>01/05/2026</td></tr>
+                <tr><td>#004</td><td><span class="status status-prog">INSERT</span></td><td>Diagnóstico D-002 registrado para servicio #0002</td><td>02/05/2026</td></tr>
+                <tr><td>#005</td><td><span class="status status-pend">UPDATE</span></td><td>Servicio #0002 — mecánico asignado: Laura Fernandez</td><td>02/05/2026</td></tr>
+                <tr><td>#006</td><td><span class="status status-cancel">DELETE</span></td><td>Refacción SEN004 — cantidad actualizada a 20</td><td>04/05/2026</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+ 
+    </div>
+  </div>
+</div>
+ 
+<!-- MODAL OVERLAY -->
+<div id="modal-overlay" class="modal-overlay" style="display:none" onclick="closeOnBg(event)">
+  <div class="modal" id="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Modal</div>
+      <button class="close-btn" onclick="closeModal()" aria-label="Cerrar">
+        <i class="ti ti-x"></i>
+      </button>
+    </div>
+    <div id="modal-body"></div>
+    <div class="modal-footer" id="modal-footer">
+      <button class="btn" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary">Guardar</button>
+    </div>
+  </div>
+</div>
+ 
+<script src="app.js"></script>
+</body>
